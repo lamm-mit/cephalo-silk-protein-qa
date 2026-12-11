@@ -1,8 +1,8 @@
 # Cephalo-Silk: Protein Image–Property Question Answering
 
-Code, benchmark results, datasets and model references accompanying the manuscript *Cephalo-Silk: Protein Image-Property Analysis through General-to-Spider Vision–Language Adaptation* (Wei Lu and Markus J. Buehler).
+Code, benchmark results, datasets and model references accompanying the manuscript *Understanding Molecular-Property Prediction from Protein Structural Images with Vision–Language Models* (Wei Lu and Markus J. Buehler).
 
-The study includes **2,177 spider-silk proteins** and **7,024 general proteins**, with **seven categorical image–property QA tasks per protein**. This repository provides the reference benchmark scripts, held-out prediction records and scoring results. Protein-image QA datasets and LoRA adapters are distributed through the linked Hugging Face repositories.
+The study includes **2,177 spider-silk proteins** and **7,024 general proteins**, with **seven categorical image–property QA tasks per protein**. This repository provides the reference benchmark scripts, held-out prediction records, scoring results, and adapter configurations and weight checksums. Both image–QA datasets are publicly available on Hugging Face.
 
 ## Reproduce the benchmark scores
 
@@ -52,15 +52,12 @@ for complete results and reproducibility details.
 
 | Resource | Repository |
 | --- | --- |
-| Spider-silk protein image–QA dataset | [spidrion_image_QA.hf](https://huggingface.co/datasets/wlululu/spidrion_image_QA.hf) |
-| General-protein image–QA dataset | [forcegen_image_QA.hf](https://huggingface.co/datasets/wlululu/forcegen_image_QA.hf) |
-| Spider-only LoRA | [cephalo-silk-spider-lora](https://huggingface.co/wlululu/cephalo-silk-spider-lora) |
-| General-only LoRA | [cephalo-silk-general-lora](https://huggingface.co/wlululu/cephalo-silk-general-lora) |
-| General → spider-silk LoRA | [cephalo-silk-staged-lora](https://huggingface.co/wlululu/cephalo-silk-staged-lora) |
+| Spider-silk protein image–QA dataset | [spidrion_image_QA.hf](https://huggingface.co/datasets/lamm-mit/spidrion_image_QA.hf) |
+| General-protein image–QA dataset | [forcegen_image_QA.hf](https://huggingface.co/datasets/lamm-mit/forcegen_image_QA.hf) |
+| LoRA configurations and checksums for all three models | [Checkpoint manifest](models/adapter_manifest.json) and [adapter configurations](models/) |
 | Foundation VLM | [Cephalo-Llama-3.2-11B-Vision-Instruct-128k](https://huggingface.co/lamm-mit/Cephalo-Llama-3.2-11B-Vision-Instruct-128k) |
-| Merged general-protein base for staged LoRA | [Cephalo general-merged Epoch4](https://huggingface.co/wlululu/Cephalo_protein_predict_all_losstrack50_splitbyProtein_general-merged_Epoch4) |
 
-**Model dependency:** The staged adapter was trained on the **merged general-protein-adapted checkpoint**, rather than directly on the unadapted Cephalo model. Its `adapter_config.json` should not be redirected to the original foundation model. See [model details](docs/MODEL_RELEASE.md).
+The authors maintain the fine-tuned weights separately. The staged adapter requires the **merged general-protein-adapted checkpoint** as its inference base. See [model details](docs/MODEL_RELEASE.md).
 
 ## Scientific interpretation
 

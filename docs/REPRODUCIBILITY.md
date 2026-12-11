@@ -15,7 +15,7 @@ The historical held-out protein IDs for the three evaluation profiles appear in 
 
 ## Data and labels
 
-Source datasets, associated image–QA records and model adapters are linked in the root README. The study represents seven categorical QA tasks per protein. The reference helper `scripts/build_qa_from_properties.py` accepts precomputed DSSP fractions and ProtParam sequence descriptors and implements the reported categorical thresholds. It is a transparent utility, not a claim that every historical preprocessing step has been reproduced byte-for-byte.
+The root README links to both image–QA datasets and the model adapter configurations. The study represents seven categorical QA tasks per protein. The reference helper `scripts/build_qa_from_properties.py` accepts precomputed DSSP fractions and ProtParam sequence descriptors and implements the reported categorical thresholds. It is a transparent utility, not a claim that every historical preprocessing step has been reproduced byte-for-byte.
 
 The VMD reference helper `scripts/render_pdb_isometric.py` illustrates the protein-rendering settings. Differences in source coordinates, graphics versions or image preprocessing may affect output images.
 
