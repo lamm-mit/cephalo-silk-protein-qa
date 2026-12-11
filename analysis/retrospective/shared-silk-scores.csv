@@ -1,0 +1,9 @@
+task,proteins,questions,direct_correct,staged_correct,both_correct,direct_only_correct,staged_only_correct,both_wrong
+helix_presence,23,23,23,23,23,0,0,0
+sheet_presence,23,23,23,23,23,0,0,0
+coil_presence,23,23,23,23,23,0,0,0
+structure,23,23,23,23,23,0,0,0
+stability,23,23,15,15,13,2,2,6
+hydrophobicity,23,23,22,23,22,0,1,0
+pI,23,23,22,22,22,0,0,1
+all,23,161,151,152,149,2,3,7

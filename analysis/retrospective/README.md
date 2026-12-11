@@ -1,10 +1,10 @@
 # Supplementary Data 1
 
-This supplement accompanies Figure 5 and Supporting Information Tables S7–S9 of *Understanding Molecular-Property Prediction from Protein Structural Images with Vision–Language Models*, by Wei Lu and Markus J. Buehler. It reuses the archived Cephalo answers to the isometric image of each test protein and fits decision trees to the released structural descriptors. The analyses run on a CPU.
+This supplement accompanies Figure 5, the paired spider-silk results and Supporting Information Tables S7–S9 of *Understanding Molecular-Property Prediction from Protein Structural Images with Vision–Language Models*, by Wei Lu and Markus J. Buehler. It reuses the archived Cephalo answers to the isometric image of each test protein and fits decision trees to the released structural descriptors. The analyses run on a CPU.
 
 ## Inputs
 
-The reference labels, predictions and test identifiers are from benchmark revision `22459034f7308c3d390ddd67dd239f40c63fd38c`. The general-only evaluation contains 702 proteins. The direct and staged spider-silk evaluations each contain 217 proteins and share 23 identifiers. [Benchmark snapshot](https://github.com/lamm-mit/cephalo-silk-protein-qa/tree/22459034f7308c3d390ddd67dd239f40c63fd38c)
+The reference labels, predictions and test identifiers are from benchmark revision `22459034f7308c3d390ddd67dd239f40c63fd38c`. The general-only evaluation contains 702 proteins. The direct and staged spider-silk evaluations each contain 217 proteins and share 23 identifiers. The paired comparison of the two adapted models scores the same 161 questions for those 23 proteins. [Benchmark snapshot](https://github.com/lamm-mit/cephalo-silk-protein-qa/tree/22459034f7308c3d390ddd67dd239f40c63fd38c)
 
 The analysis reads the sequence, structural fractions, length, view inventory and question labels from two public dataset snapshots. The script verifies the archived reference answers against the deposited labels for all seven tasks. [General proteins](https://huggingface.co/datasets/lamm-mit/forcegen_image_QA.hf/tree/46da48bcb8d82ddad8d0e4ad4e86b235ee0e35e8) · [Spider silk](https://huggingface.co/datasets/lamm-mit/spidrion_image_QA.hf/tree/f92d10ed93e863aeb17d77f29d46099bee3f304b)
 
@@ -31,6 +31,7 @@ python plot_results.py --results work/results
 | `hydrophobicity-by-structure-and-similarity.csv` | General-protein hydrophobicity counts and correct answers by structural category, reference label and training-sequence similarity. |
 | `structural-baselines.csv` | Full general-protein test results for Cephalo and four decision-tree specifications per task. |
 | `baseline-by-similarity.csv` | Scores for the same fitted classifiers in the sequence-similarity subgroups. The primary tree uses helix fraction, sheet fraction, chain length and balanced class weights. |
+| `shared-silk-scores.csv` | Correct answers for each adapted spider-silk model and paired outcome counts for the shared test identifiers, by task and overall. |
 | `matched-pairs.csv` | Identifiers, predominant structure and descriptor differences for opposite-label pairs. |
 | `matched-pair-scores.csv` | Counts of both-correct, same-answer and both-reversed pairs. The optional one-sided sign tests compare the two orders among discordant answers, with Holm correction across tasks. |
 | `additional-controls.pdf` | Vector version of Figure 5. |

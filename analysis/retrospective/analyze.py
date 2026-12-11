@@ -218,6 +218,25 @@ def general_class_counts(test, groups):
     return pd.DataFrame(rows)
 
 
+def shared_silk_scores(direct, staged):
+    shared = direct.index.intersection(staged.index).sort_values()
+    rows = []
+    for task in QUESTIONS:
+        gold = direct.loc[shared, task]
+        if not gold.equals(staged.loc[shared, task]):
+            raise ValueError(f"Reference labels differ between spider-silk profiles for {task}")
+        d = direct.loc[shared, f"pred_{task}"].eq(gold)
+        s = staged.loc[shared, f"pred_{task}"].eq(gold)
+        rows.append(dict(task=task, questions=len(shared), direct_correct=int(d.sum()),
+                         staged_correct=int(s.sum()), both_correct=int((d & s).sum()),
+                         direct_only_correct=int((d & ~s).sum()), staged_only_correct=int((~d & s).sum()),
+                         both_wrong=int((~d & ~s).sum())))
+    scores = pd.DataFrame(rows).set_index("task")
+    scores.loc["all"] = scores.sum()
+    scores.insert(0, "proteins", len(shared))
+    return scores.reset_index()
+
+
 def matched_pairs(test, task):
     """Maximize the number of disjoint opposite-label pairs, then minimize their distances."""
     pos_label, neg_label = CLASSES[task]
@@ -325,6 +344,7 @@ def run(benchmark, cache, out, threads):
     summary.loc[order, "holm_p"] = np.minimum(1.0, np.maximum.accumulate(holm))
     for name, table in {
         "matched-pairs": pd.concat(pairs), "matched-pair-scores": summary,
+        "shared-silk-scores": shared_silk_scores(tests["spider_only"], tests["spider_staged"]),
         "training-sequence-matches": pd.concat(similarity), "similarity-subgroup-scores": pd.DataFrame(subgroup_scores),
         "dataset-inventory": pd.DataFrame(inventory),
     }.items():

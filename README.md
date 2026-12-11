@@ -47,7 +47,7 @@ for complete results and reproducibility details.
 - [`docs/`](docs/): benchmark reproducibility, model dependencies and reported training settings.
 - [`analysis/semantic_evaluation/`](analysis/semantic_evaluation/): Ground-truth-blind semantic-label evaluation of archived predictions, including per-property metrics, class-aware analysis, paired bootstrap confidence intervals, and reproducible scripts.
 - [`analysis/general_protein_scientific_analysis/`](analysis/general_protein_scientific_analysis/): Structure-conditioned physicochemical property analysis, subgroup performance, class-aware uncertainty, conditional randomization, and reproducible figures.
-- [Training-sequence similarity, structural-descriptor baselines and opposite-label pairs](analysis/retrospective/README.md) includes the scripts, Figure 5 and nine data tables for the retrospective analyses.
+- [Training-sequence similarity, structural-descriptor baselines and opposite-label pairs](analysis/retrospective/README.md) includes the scripts, Figure 5 and ten data tables covering the general-protein analyses and paired spider-silk evaluation.
 
 ## Datasets and models
 
