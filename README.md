@@ -2,7 +2,7 @@
 
 Code, benchmark results, datasets and model references accompanying the manuscript *Understanding Molecular-Property Prediction from Protein Structural Images with Vision–Language Models* (Wei Lu and Markus J. Buehler).
 
-The study includes **2,177 spider-silk proteins** and **7,024 general proteins**, with **seven categorical image–property QA tasks per protein**. This repository provides the reference benchmark scripts, held-out prediction records, scoring results, and adapter configurations and weight checksums. Both image–QA datasets are publicly available on Hugging Face.
+The study includes **2,177 spider-silk proteins** and **7,024 general proteins**, with **seven categorical image–property QA tasks per protein**. This repository provides the reference benchmark scripts, held-out prediction records, scoring results, and adapter configurations and weight checksums. Both image–QA datasets, all three adapters and the merged general-protein checkpoint are publicly available on Hugging Face.
 
 ## Reproduce the benchmark scores
 
@@ -55,10 +55,14 @@ for complete results and reproducibility details.
 | --- | --- |
 | Spider-silk protein image–QA dataset | [spidrion_image_QA.hf](https://huggingface.co/datasets/lamm-mit/spidrion_image_QA.hf) |
 | General-protein image–QA dataset | [forcegen_image_QA.hf](https://huggingface.co/datasets/lamm-mit/forcegen_image_QA.hf) |
+| Spider-silk-only LoRA | [lamm-mit/cephalo-silk-spider-lora](https://huggingface.co/lamm-mit/cephalo-silk-spider-lora) |
+| General-protein-only LoRA | [lamm-mit/cephalo-silk-general-lora](https://huggingface.co/lamm-mit/cephalo-silk-general-lora) |
+| Staged general-to-spider LoRA | [lamm-mit/cephalo-silk-staged-lora](https://huggingface.co/lamm-mit/cephalo-silk-staged-lora) |
+| Merged base for the staged adapter | [lamm-mit/Cephalo_protein_predict_all_losstrack50_splitbyProtein_general-merged_Epoch4](https://huggingface.co/lamm-mit/Cephalo_protein_predict_all_losstrack50_splitbyProtein_general-merged_Epoch4) |
 | LoRA configurations and checksums for all three models | [Checkpoint manifest](models/adapter_manifest.json) and [adapter configurations](models/) |
 | Foundation VLM | [Cephalo-Llama-3.2-11B-Vision-Instruct-128k](https://huggingface.co/lamm-mit/Cephalo-Llama-3.2-11B-Vision-Instruct-128k) |
 
-The authors maintain the fine-tuned weights separately. The staged adapter requires the **merged general-protein-adapted checkpoint** as its inference base. See [model details](docs/MODEL_RELEASE.md).
+The direct spider-silk and general-protein adapters use the original Cephalo model. The staged adapter uses the merged general-protein checkpoint. [Model details and source revisions](docs/MODEL_RELEASE.md)
 
 ## Scientific interpretation
 

@@ -7,7 +7,10 @@
     "adapter_size_bytes": 94491920,
     "adapter_sha256": "2ef12f806e7e6a74f37cbac2b581d6df0438208276b25f93b8ac854d56e5e168",
     "archive_path": "Cephalo_protein_predict_all_losstrack50_splitbyProtein_spider/checkpoint-13720/adapter_model.safetensors",
-    "hub_repository": "wlululu/cephalo-silk-spider-lora"
+    "hub_repository": "lamm-mit/cephalo-silk-spider-lora",
+    "hub_revision": "67837c6bd0f3c700a403c445d46c60fe4da7a7be",
+    "source_repository": "wlululu/cephalo-silk-spider-lora",
+    "source_revision": "5fe2633d676528707f85ee9150e670a1718f150b"
   },
   {
     "profile": "general_only",
@@ -17,16 +20,22 @@
     "adapter_size_bytes": 94491920,
     "adapter_sha256": "3ea5efd0cc1f846686f49b9e6f0b69ea5a15a2d12912dfe53523415fa51c96bf",
     "archive_path": "Cephalo_protein_predict_all_losstrack50_splitbyProtein_general/checkpoint-44252/adapter_model.safetensors",
-    "hub_repository": "wlululu/cephalo-silk-general-lora"
+    "hub_repository": "lamm-mit/cephalo-silk-general-lora",
+    "hub_revision": "21dd43f3d02bda5744afbeedf87319ae0f2b6028",
+    "source_repository": "wlululu/cephalo-silk-general-lora",
+    "source_revision": "b613f47db19b8a8051ee53419f864d7ab456d94a"
   },
   {
     "profile": "spider_staged",
     "checkpoint": "checkpoint-13720",
-    "base_model_name_or_path": "wlululu/Cephalo_protein_predict_all_losstrack50_splitbyProtein_general-merged_Epoch4",
+    "base_model_name_or_path": "lamm-mit/Cephalo_protein_predict_all_losstrack50_splitbyProtein_general-merged_Epoch4",
     "adapter_filename": "adapter_model.safetensors",
     "adapter_size_bytes": 94491920,
     "adapter_sha256": "297ccdca86a1005d7e656cc58b102446bf4ba4bb658052961b4a8b335e4a2552",
     "archive_path": "Cephalo_protein_predict_all_losstrack50_splitbyProtein_TwoStep/checkpoint-13720/adapter_model.safetensors",
-    "hub_repository": "wlululu/cephalo-silk-staged-lora"
+    "hub_repository": "lamm-mit/cephalo-silk-staged-lora",
+    "hub_revision": "54b265adc0dddcf69e7c01ca50294642d6cad9fc",
+    "source_repository": "wlululu/cephalo-silk-staged-lora",
+    "source_revision": "ead3cbeebed6d3ab3de236a122f8891da78ff53c"
   }
 ]
