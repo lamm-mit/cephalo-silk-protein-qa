@@ -1,0 +1,6 @@
+partition,proteins,eight_named_views,minimum_length,maximum_length,longer_than_128
+general,7024,7024,11,222,54
+silk,2177,2177,10,614,998
+general_only,702,702,40,129,1
+spider_only,217,217,10,167,95
+spider_staged,217,217,21,372,105

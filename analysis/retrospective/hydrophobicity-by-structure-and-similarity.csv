@@ -1,0 +1,13 @@
+training_match,structure,hydrophobicity,support,correct
+at_least_90,alpha-helix,no,63,62
+at_least_90,alpha-helix,yes,14,1
+at_least_90,beta-sheet,no,47,47
+at_least_90,beta-sheet,yes,23,21
+at_least_90,coil,no,237,237
+at_least_90,coil,yes,13,0
+no_hit_at_90,alpha-helix,no,71,70
+no_hit_at_90,alpha-helix,yes,10,0
+no_hit_at_90,beta-sheet,no,19,19
+no_hit_at_90,beta-sheet,yes,6,1
+no_hit_at_90,coil,no,182,182
+no_hit_at_90,coil,yes,17,0
